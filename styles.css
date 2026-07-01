@@ -1,0 +1,310 @@
+body{
+    font-family: verdana;
+    background-color: #f5f7fa;
+    color: #51565d;
+    padding: 110px 0 60px 0;
+}
+
+.container{
+     width: 90%;
+     margin: 0  auto;
+     background-color:white ;
+     max-width: 1200px;
+     box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+     border-radius: 10px;
+}
+.month{
+    text-align: center;
+    font-weight: 400;
+    padding: 30px 0;
+
+}
+
+.days{
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    height: 70px;
+    border-bottom: 1px solid #a6a8b31f;
+    border-top: 1px solid #a6a8b31f;
+    place-items: center;
+
+}
+
+.schedule {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-auto-rows: 130px;
+}
+
+.schedule__days{
+    border-bottom: 1px solid #a6a8b31f;
+    border-right: 1px solid #a6a8b31f;
+    padding: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.main-header{
+    width: 100%;
+    background-color: #fff;
+    position: fixed;
+    top: 0;
+    left: 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    
+
+}
+
+.main-header__container{
+    width: 90%;
+    margin: 0 auto;
+    height: 70px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.main-header__logo{
+    font-weight: 700;
+
+}
+
+main-nav{
+    z-index: 100;
+}
+
+.main-nav__list{
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+.main-nav__link{
+    text-decoration: none;
+    color:#51565d;
+    font-size: 1rem;
+
+}
+
+.main-nav__link:hover{
+    color: red;
+}
+
+.main-header__toggle{
+    width: 30px;
+    height: 20px;
+    background: transparent;
+    border: none;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.main-header__bar{
+    width: 100%;
+    height: 3px;
+    background-color: #51565d;
+    border-radius: 2px;
+}
+@media screen and (max-width: 768px ){
+
+    .schedule__days{
+        color: blue;
+    }
+}
+
+@media screen and (max-width: 500px ){
+
+    .schedule__days{
+        color: red;
+    }
+
+
+    .container {
+    width: 97%;
+    }
+
+    .schedule__days{
+    padding: 7px 5px;
+    text-align: center;
+    }
+
+    .main-header__toggle{
+        display: flex;
+    }
+
+    .main-nav{
+        position: absolute;
+        left: 0;
+        top: 70px;
+        background-color: white;
+        width: 100%;
+        box-shadow: 0 10px 10px (0, 0, 0, 0.1);
+        max-height: 0;
+        overflow: hidden;
+    }
+
+    .main-nav__list{
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .main-nav__item{
+        border-top: 1px solid #a6a8b31f;
+        padding: 15px 20px;
+    }
+
+    .main-nav__open{
+        max-height: 200px;
+
+    }
+}
+
+
+/* ===== eventos dentro de las celdas del calendario ===== */
+
+.schedule__num{
+    display: block;
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+}
+
+.schedule__days--event{
+    background-color: #fdf1f1;
+    border-left: 3px solid red;
+    z-index: 0;
+}
+
+.day-event{
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+    min-width: 0;
+}
+
+.day-event__icon{
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: red;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: help;
+}
+
+.day-event__icon svg{
+    width: 12px;
+    height: 12px;
+}
+
+.day-event__body{
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.day-event__name{
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #51565d;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.day-event__time{
+    font-size: 0.62rem;
+    color: red;
+    font-weight: 600;
+}
+
+.day-event__desc{
+    margin: 2px 0 0 0;
+    font-size: 0.6rem;
+    line-height: 1.25;
+    color: #878b91;
+    display: -webkit-box;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+@media screen and (max-width: 768px){
+    .day-event__desc{
+        display: none;
+    }
+}
+
+/* en mobile el calendario pasa de grilla a lista de dias */
+@media screen and (max-width: 500px){
+
+    .days{
+        display: none;
+    }
+
+    .schedule{
+        display: block;
+        grid-auto-rows: auto;
+    }
+
+    .schedule__days{
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-right: none;
+        text-align: left;
+        padding: 12px 16px;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    .schedule__days--event{
+        align-items: flex-start;
+    }
+
+    .schedule__num{
+        margin-bottom: 0;
+        width: 22px;
+        flex-shrink: 0;
+    }
+
+    .day-event{
+        flex: 1;
+        min-width: 0;
+    }
+
+    .day-event__icon{
+        width: 28px;
+        height: 28px;
+        cursor: default;
+    }
+
+    .day-event__icon svg{
+        width: 16px;
+        height: 16px;
+    }
+
+    .day-event__name{
+        white-space: normal;
+        font-size: 0.85rem;
+    }
+
+    .day-event__time{
+        font-size: 0.75rem;
+    }
+
+    .day-event__desc{
+        display: block;
+        line-clamp: unset;
+        font-size: 0.72rem;
+        margin-top: 3px;
+    }
+}
